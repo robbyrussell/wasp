@@ -11,7 +11,6 @@ import Wasp.Cli.Command (Command)
 import Wasp.Cli.Command.Message (cliWriteDataC, cliWriteLineC)
 import qualified Wasp.Cli.Command.Show as Command.Show
 import qualified Wasp.Cli.Command.Show.Subcommand as Command.Show.Subcommand
-import Wasp.Util.IO.Process (OutputStream (..))
 import Wasp.Util.TextStyle (styleCode, styleLiteral)
 
 -- generate bash completion depending on commands input

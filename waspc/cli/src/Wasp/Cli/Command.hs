@@ -47,7 +47,7 @@ import Data.Data (Typeable, cast)
 import Data.List (intercalate)
 import Data.Maybe (isJust, mapMaybe)
 import System.Exit (ExitCode, exitFailure)
-import Wasp.Cli.Console (Console (..), isPromptInputEOF, writeLine)
+import Wasp.Cli.Console (Console (..), isPromptInputEOF)
 import Wasp.Cli.Console.Reporter (Reporter (..))
 import qualified Wasp.Message as Msg
 import Wasp.Util (indent, trim)

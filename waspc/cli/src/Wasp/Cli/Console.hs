@@ -17,7 +17,7 @@ import Wasp.Cli.Console.Internal.TerminalReporter (makeTerminalReporter)
 import Wasp.Cli.Console.Prompter (Prompter)
 import Wasp.Cli.Console.Reporter (Reporter (..))
 import Wasp.Util (checkIfOnCi)
-import Wasp.Util.IO.Process (OutputStream (..), WriteOutput)
+import Wasp.Util.IO.Process (OutputStream (Stdout), WriteOutput)
 import qualified Wasp.Util.TextStyle as TextStyle
 
 -- | Everything the CLI uses to talk to the user. There is a single one, created

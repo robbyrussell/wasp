@@ -14,7 +14,6 @@ module Wasp.Cli.Console.Internal.Terminal
     InteractiveTerminal,
     getInteractiveTerminal,
     isOutputTerminal,
-    setLineBufferingForOutput,
     isPromptInputEOF,
     putStrFlush,
     readLine,
@@ -32,7 +31,12 @@ import Wasp.Util.IO.Process (OutputStream (..))
 data Terminal = Terminal
 
 newTerminal :: IO Terminal
-newTerminal = return Terminal
+newTerminal = do
+  -- If we don't explicitly set line buffering, the output gets block-buffered
+  -- when stdout is not a terminal (e.g. redirected to a file or another program),
+  -- so messages from long-running commands don't show up until the command exits.
+  hSetBuffering stdout LineBuffering
+  return Terminal
 
 writeLine :: Terminal -> String -> IO ()
 writeLine Terminal = putStrLn
@@ -62,12 +66,6 @@ getInteractiveTerminal terminal = do
 
 isOutputTerminal :: IO Bool
 isOutputTerminal = hIsTerminalDevice stdout
-
--- If we don't explicitly set line buffering, the output gets block-buffered
--- when stdout is not a terminal (e.g. redirected to a file or another program),
--- so messages from long-running commands don't show up until the command exits.
-setLineBufferingForOutput :: IO ()
-setLineBufferingForOutput = hSetBuffering stdout LineBuffering
 
 -- | True for an error caused by the user ending an input (Ctrl+D) while a
 -- prompt is waiting for an answer.

@@ -30,7 +30,6 @@ data Console = Console
 
 initConsole :: IO Console
 initConsole = do
-  Terminal.setLineBufferingForOutput
   terminal <- Terminal.newTerminal
   interactiveTerminal <- Terminal.getInteractiveTerminal terminal
   return

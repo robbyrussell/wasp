@@ -31,9 +31,9 @@ import Wasp.Cli.Command.CreateNewProject.StarterTemplates.Bundled (createProject
 import Wasp.Cli.Command.CreateNewProject.StarterTemplates.GhReleaseArchive (createProjectOnDiskFromGhReleaseArchiveTemplate)
 import Wasp.Cli.Command.Db.Migrate (migrateDev)
 import Wasp.Cli.Command.Install (installIO)
-import Wasp.Cli.Command.Message (cliSendMessageC, cliWriteRawOutputC)
+import Wasp.Cli.Command.Message (cliSendMessageC, cliWriteLineC)
 import Wasp.Cli.Command.Require.ValidNodeAndNpm (ValidNodeAndNpm (ValidNodeAndNpm))
-import Wasp.Cli.Console (Console (..))
+import Wasp.Cli.Console (Console (..), writeLine)
 import Wasp.Cli.Console.Reporter (Reporter (..))
 import Wasp.Cli.Util.Parser (withArguments)
 import Wasp.Generator.DbGenerator.Common (MigrateArgs (..), defaultMigrateArgs)
@@ -86,8 +86,8 @@ installDepsForNewProject console absWaspProjectDir =
   installIO console.writeRawOutput absWaspProjectDir >>= \case
     Right () -> return True
     Left _err -> do
-      console.writeRawOutput Stdout . T.pack $
-        TextStyle.applyStyles [TextStyle.Yellow] "Warning: The project was created, but dependency installation failed.\n" ++ "\n"
+      writeLine console $
+        TextStyle.applyStyles [TextStyle.Yellow] "Warning: The project was created, but dependency installation failed.\n"
       return False
 
 -- | Creates and applies the project's initial migration, so users can run the
@@ -122,8 +122,7 @@ migrateDbForNewProject absWaspProjectDir =
         action
 
     warnAboutFailedMigration commandError = do
-      cliWriteRawOutputC Stdout
-        $ (++ "\n")
+      cliWriteLineC
         $ TextStyle.applyStyles [TextStyle.Yellow]
         $ "Warning: The project was created, but its database wasn't migrated.\n"
           ++ _errorTitle commandError
@@ -138,7 +137,7 @@ printGettingStartedInstructionsForProject console projectDescription = do
   let projectDirName = init . SP.toFilePath . SP.basename $ _absTemplateOutputDir projectDescription
   let instructions = getTemplateStartingInstructions projectDirName $ _template projectDescription
   console.reporter.send $ Msg.Success $ "Created a new Wasp app in `./" ++ projectDirName ++ "`."
-  console.writeRawOutput Stdout . T.pack $ instructions ++ "\n"
+  writeLine console instructions
 
 printExtraInstructionsForProject :: WriteOutput -> [String] -> IO ()
 printExtraInstructionsForProject _ [] = return ()

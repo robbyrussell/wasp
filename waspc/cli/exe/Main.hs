@@ -6,7 +6,6 @@ import qualified Control.Exception as E
 import Control.Monad (void)
 import Data.Char (isSpace)
 import Data.List (intercalate)
-import Data.String (fromString)
 import Main.Utf8 (withUtf8)
 import System.Environment (getArgs)
 import qualified System.Environment as Env
@@ -29,7 +28,7 @@ import Wasp.Cli.Command.Deps (deps)
 import Wasp.Cli.Command.Dockerfile (printDockerfile)
 import Wasp.Cli.Command.Doctor (doctor)
 import Wasp.Cli.Command.Install (install)
-import Wasp.Cli.Command.Message (cliWriteRawOutputC)
+import Wasp.Cli.Command.Message (cliWriteLineC, cliWriteRawOutputC)
 import Wasp.Cli.Command.News (news)
 import Wasp.Cli.Command.Show (showCommand)
 import Wasp.Cli.Command.Start (start)
@@ -37,7 +36,7 @@ import qualified Wasp.Cli.Command.Start.Db as Command.Start.Db
 import Wasp.Cli.Command.Studio (studio)
 import qualified Wasp.Cli.Command.Telemetry as Telemetry
 import Wasp.Cli.Command.Uninstall (uninstall)
-import Wasp.Cli.Console (Console (..), initConsole)
+import Wasp.Cli.Console (Console, initConsole, writeLine)
 import Wasp.Cli.TerminationSignals (handleTerminationSignalsLikeInterrupt)
 import Wasp.Cli.Util.Parser (withArguments)
 import Wasp.Util (indent)
@@ -122,7 +121,7 @@ runMain console = do
 
 handleInternalErrors :: Console -> E.ErrorCall -> IO ()
 handleInternalErrors console e = do
-  console.writeRawOutput Stdout . fromString $ "\nInternal Wasp error (bug in the compiler):\n" ++ indent 2 (show e) ++ "\n"
+  writeLine console $ "\nInternal Wasp error (bug in the compiler):\n" ++ indent 2 (show e)
   exitFailure
 
 isHelpArg :: String -> Bool
@@ -144,7 +143,7 @@ setDefaultCliEnvVars = do
 {- ORMOLU_DISABLE -}
 printUsage :: Command ()
 printUsage =
-  cliWriteRawOutputC Stdout . (++ "\n") $
+  cliWriteLineC $
     unlines
       [ TextStyle.styleTitle "USAGE",
               "  wasp <command> [command-args]",
@@ -203,7 +202,7 @@ printUsage =
 
 printVersion :: Command ()
 printVersion = do
-  cliWriteRawOutputC Stdout $ show waspVersion ++ "\n"
+  cliWriteLineC $ show waspVersion
   cliWriteRawOutputC Stderr . (++ "\n") $
     unlines
       [ "",
@@ -233,7 +232,7 @@ dbCli console args = case args of
 {- ORMOLU_DISABLE -}
 printDbUsage :: Command ()
 printDbUsage =
-  cliWriteRawOutputC Stdout . (++ "\n") $
+  cliWriteLineC $
     unlines
       [ TextStyle.styleTitle "USAGE",
               "  wasp db <command> [command-args]",

@@ -20,7 +20,6 @@ where
 import Data.Functor ((<&>))
 import Data.List (intercalate)
 import Data.Maybe (catMaybes)
-import qualified Data.Text as T
 import qualified Data.Time as T
 import Wasp.Cli.Command.News.Core (NewsEntry (..), NewsLevel (..))
 import Wasp.Cli.Command.News.Display (showNewsEntry)
@@ -33,9 +32,8 @@ import Wasp.Cli.Command.News.LocalNewsState
     wasLastListingMoreThanNHoursAgo,
     wasNewsEntrySeen,
   )
-import Wasp.Cli.Console (Console (..))
+import Wasp.Cli.Console (Console (..), writeLine)
 import qualified Wasp.Cli.Console.Prompter as Prompter
-import Wasp.Util.IO.Process (OutputStream (..))
 import Wasp.Util.TextStyle (styleCode)
 
 shouldWaspListMustSeeNews :: LocalNewsState -> IO Bool
@@ -75,7 +73,7 @@ getNewsToMarkAsSeen localState listing = case listing of
 
 listNews :: Console -> LocalNewsState -> NewsListing -> IO ()
 listNews console localState listing = do
-  console.writeRawOutput Stdout . T.pack $ intercalate "\n\n" (catMaybes [newsListingStr, messageForUser]) ++ "\n"
+  writeLine console $ intercalate "\n\n" (catMaybes [newsListingStr, messageForUser])
 
   shouldMarkNewsAsSeen <-
     if isConfirmationRequired localState listing

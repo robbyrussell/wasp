@@ -3,16 +3,18 @@ module Wasp.Cli.Console
     initConsole,
     isOutputShownInTerminal,
     isPromptInputEOF,
+    writeLine,
   )
 where
 
+import qualified Data.Text as T
 import Wasp.Cli.Console.Internal.Terminal (isPromptInputEOF)
 import qualified Wasp.Cli.Console.Internal.Terminal as Terminal
 import Wasp.Cli.Console.Internal.TerminalPrompter (makeTerminalPrompter)
 import Wasp.Cli.Console.Internal.TerminalReporter (makeTerminalReporter)
 import Wasp.Cli.Console.Prompter (Prompter)
 import Wasp.Cli.Console.Reporter (Reporter (..))
-import Wasp.Util.IO.Process (WriteOutput)
+import Wasp.Util.IO.Process (OutputStream (Stdout), WriteOutput)
 
 -- | Everything the CLI uses to talk to the user. There is a single one, created
 -- at startup and handed down to the code that needs it.
@@ -41,3 +43,6 @@ initConsole = do
 -- | Whether what Wasp writes ends up in a terminal.
 isOutputShownInTerminal :: IO Bool
 isOutputShownInTerminal = Terminal.isOutputTerminal
+
+writeLine :: Console -> String -> IO ()
+writeLine console text = console.writeRawOutput Stdout . T.pack $ text ++ "\n"

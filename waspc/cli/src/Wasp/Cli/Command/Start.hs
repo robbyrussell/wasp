@@ -18,7 +18,7 @@ import Wasp.Cli.Command.News (fetchAndListMustSeeNewsIfDue)
 import Wasp.Cli.Command.Require.InWaspProject (InWaspProject (InWaspProject))
 import Wasp.Cli.Command.Start.ArgumentsParser (StartArgs (..), startArgsParser)
 import Wasp.Cli.Command.Watch (watch)
-import Wasp.Cli.Console (Console (..))
+import Wasp.Cli.Console (Console (..), writeLine)
 import Wasp.Cli.EnvVarWithCtx (addEnvVarsUniqueC)
 import qualified Wasp.Cli.EnvVarWithCtx as EnvVarWithCtx
 import qualified Wasp.Cli.ProjectLock as ProjectLock
@@ -34,7 +34,6 @@ import Wasp.Project (CompileError, CompileWarning)
 import Wasp.Project.Common (WaspProjectDir, findFileInWaspProjectDir, generatedAppDirInWaspProjectDir)
 import qualified Wasp.Project.Env as Env
 import Wasp.Project.RunConfig (ProjectRunConfig)
-import Wasp.Util.IO.Process (OutputStream (..))
 
 -- | Does initial compile of wasp code and then runs the generated project.
 -- It also listens for any file changes and recompiles and restarts generated project accordingly.
@@ -109,9 +108,9 @@ start = withArguments startArgsParser $ \args ->
         Nothing -> return ()
         Just ([], []) -> return ()
         Just (warnings, errors) -> do
-          console.writeRawOutput Stdout "\n"
+          writeLine console ""
           reportWarningsAndErrorsIfAny console.reporter (warnings, errors)
-          console.writeRawOutput Stdout "\n"
+          writeLine console ""
 
 -- | The web app and server have their own logic for reading environment
 -- variables autonomously, so we don't need to merge the different sources of

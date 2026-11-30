@@ -1,13 +1,14 @@
 module Wasp.Cli.Command.Message
   ( cliSendMessageC,
     cliWriteRawOutputC,
+    cliWriteLineC,
   )
 where
 
 import Control.Monad.IO.Class (liftIO)
 import qualified Data.Text as T
 import Wasp.Cli.Command (Command, getConsole)
-import Wasp.Cli.Console (Console (..))
+import Wasp.Cli.Console (Console (..), writeLine)
 import Wasp.Cli.Console.Reporter (Reporter (..))
 import qualified Wasp.Message as Msg
 import Wasp.Util.IO.Process (OutputStream)
@@ -21,3 +22,8 @@ cliWriteRawOutputC :: OutputStream -> String -> Command ()
 cliWriteRawOutputC outputStream text = do
   console <- getConsole
   liftIO $ console.writeRawOutput outputStream $ T.pack text
+
+cliWriteLineC :: String -> Command ()
+cliWriteLineC text = do
+  console <- getConsole
+  liftIO $ writeLine console text

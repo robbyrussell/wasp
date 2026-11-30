@@ -14,6 +14,7 @@ module Wasp.Cli.Console.Internal.Terminal
     getInteractiveTerminal,
     isPromptInputEOF,
     putStrFlush,
+    readLine,
   )
 where
 
@@ -67,3 +68,6 @@ putStrFlush :: InteractiveTerminal -> String -> IO ()
 putStrFlush (InteractiveTerminal _) msg = do
   putStr msg
   hFlush stdout
+
+readLine :: InteractiveTerminal -> IO String
+readLine (InteractiveTerminal _) = getLine

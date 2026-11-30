@@ -1,7 +1,6 @@
 module Wasp.Cli.Console
   ( Console (..),
     initConsole,
-    isOutputShownInTerminal,
     isPromptInputEOF,
     writeLine,
   )
@@ -25,7 +24,9 @@ data Console = Console
     writeRawOutput :: WriteOutput,
     -- | Missing when there is nobody to answer the questions. The code that
     -- wants to ask one decides what to do then.
-    prompter :: Maybe Prompter
+    prompter :: Maybe Prompter,
+    -- | Whether what Wasp writes ends up in a terminal.
+    isOutputShownInTerminal :: IO Bool
   }
 
 initConsole :: IO Console
@@ -36,12 +37,9 @@ initConsole = do
     Console
       { reporter = makeTerminalReporter terminal,
         writeRawOutput = Terminal.writeRawOutput terminal,
-        prompter = makeTerminalPrompter <$> interactiveTerminal
+        prompter = makeTerminalPrompter <$> interactiveTerminal,
+        isOutputShownInTerminal = Terminal.isOutputTerminal
       }
-
--- | Whether what Wasp writes ends up in a terminal.
-isOutputShownInTerminal :: IO Bool
-isOutputShownInTerminal = Terminal.isOutputTerminal
 
 writeLine :: Console -> String -> IO ()
 writeLine console text = console.writeRawOutput Stdout . T.pack $ text ++ "\n"

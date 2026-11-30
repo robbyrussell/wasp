@@ -519,6 +519,7 @@ library cli-lib
     Wasp.Cli.Console.Internal.Terminal
     Wasp.Cli.Console.Internal.TerminalPrompter
     Wasp.Cli.Console.Internal.TerminalReporter
+    Wasp.Cli.Console.Prompter
     Wasp.Cli.Console.Reporter
     Wasp.Cli.DevDb
     Wasp.Cli.DevDb.ArgumentsParser
